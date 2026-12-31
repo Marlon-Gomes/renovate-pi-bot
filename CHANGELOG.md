@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-31
+
 ### Added
 
 - Added `validate-config.sh` to validate Renovate configuration with the pinned
@@ -24,6 +26,7 @@ top-level package-rule settings.
 
 ### Changed
 
+- Updated the Renovate container image to v44.
 - Documentation: Updated README with "Known Issues and Limitations" regarding
 public vulnerability disclosure and provided mitigation strategies for
 `renovate.json`.
@@ -92,6 +95,8 @@ artifact upload failures.
 - `LICENSE` (MIT) and `README.md` with setup instructions.
 - `.dockerignore` safety mechanism to prevent credential leaks.
 
+[Unreleased]: https://github.com/Marlon-Gomes/renovate-pi-bot/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/Marlon-Gomes/renovate-pi-bot/releases/tag/v0.4.1
 [0.4.0]: https://github.com/Marlon-Gomes/renovate-pi-bot/releases/tag/v0.4.0
 [0.3.1]: https://github.com/Marlon-Gomes/renovate-pi-bot/releases/tag/v0.3.1
 [0.3.0]: https://github.com/Marlon-Gomes/renovate-pi-bot/releases/tag/v0.3.0
