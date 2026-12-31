@@ -9,11 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org).
 
 ### Added
 
+- Added `validate-config.sh` to validate Renovate configuration with the pinned
+Docker image.
 - Unit tests for the new formatter script, covering TTY/non-TTY modes,
 deduplication, and parsing.
 - Pinned environment management using `uv` and `pyproject.toml` to ensure
 consistent execution.
 - GitHub Action workflow to automatically test the log formatter on push/PR.
+
+### Fixed
+
+- Scoped linter and unit-test presets to `packageRules`, avoiding invalid
+top-level package-rule settings.
 
 ### Changed
 
