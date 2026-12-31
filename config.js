@@ -19,9 +19,7 @@ module.exports = {
 
   extends: [
     'config:best-practices',
-    ':separateMultipleMajorReleases',
-    'packages:linters',
-    'packages:unitTest'
+    ':separateMultipleMajorReleases'
   ],
 
   // Execution Logic
@@ -50,14 +48,20 @@ module.exports = {
 
   packageRules: [
     {
+      extends: ['packages:linters'],
+      groupName: 'linters'
+    },
+    {
+      extends: ['packages:unitTest'],
+      groupName: 'unit tests'
+    },
+    {
       // Match all security-related updates
       matchCategories: ["security"],
       // Set limit to 0 to bypass the default 2 PR/hour limit from config
       prHourlyLimit: 0,
-      // Ensures no labels are added to the PR
-      addLabels: [],
-      // Ensures no security labels are added to the Dashboard issue
-      dependencyDashboardLabels: []
+      // Clear PR labels for security updates
+      labels: []
     },
     {
       // Match Python version in pyproject.toml requires-python
@@ -66,7 +70,6 @@ module.exports = {
       postUpgradeTasks: {
         commands: ["uv python pin {{newValue}}"],  // Pins .python-version to match requires-python
         fileFilters: [".python-version", "pyproject.toml"],  // Covers common files
-        executionMode: "update-lockfile"  // Runs in artifact phase
       }
     }
   ],
